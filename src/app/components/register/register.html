@@ -1,0 +1,122 @@
+<div class="auth-wrapper">
+  <div class="auth-backdrop">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="grid-lines"></div>
+  </div>
+ 
+  <div class="auth-card wide">
+    <div class="card-eyebrow">
+      <span class="dot"></span>
+      <span>Nova Conta</span>
+    </div>
+ 
+    <h1 class="card-title">Crie sua<br><em>conta.</em></h1>
+    <p class="card-subtitle">Preencha os dados para começar</p>
+ 
+    <form (ngSubmit)="onSubmit()" class="auth-form">
+      <div class="fields-grid">
+ 
+        <div class="field-group span-full">
+          <label for="name">Nome completo</label>
+          <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 20 20" fill="none">
+              <circle cx="10" cy="6.667" r="3.333" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M3.333 17.5c0-3.682 2.985-6.667 6.667-6.667s6.667 2.985 6.667 6.667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <input
+              id="name"
+              type="text"
+              [(ngModel)]="userData.name"
+              name="name"
+              placeholder="João Silva"
+              required
+            />
+          </div>
+        </div>
+ 
+        <div class="field-group span-full">
+          <label for="email">E-mail</label>
+          <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 20 20" fill="none">
+              <path d="M2.5 6.667L10 11.25l7.5-4.583M2.5 6.667v7.5a.833.833 0 00.833.833h13.334a.833.833 0 00.833-.833v-7.5M2.5 6.667A.833.833 0 013.333 5.833h13.334a.833.833 0 01.833.834" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <input
+              id="email"
+              type="email"
+              [(ngModel)]="userData.email"
+              name="email"
+              placeholder="seu@email.com"
+              required
+            />
+          </div>
+        </div>
+ 
+        <div class="field-group">
+          <label for="location">Localização</label>
+          <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 20 20" fill="none">
+              <path d="M10 1.667A5.833 5.833 0 0110 13.333C6.502 13.333 3.333 9.03 3.333 7.5A6.667 6.667 0 0110 1.667z" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="10" cy="7.5" r="2.083" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M5 14.167c-2.083.833-3.333 1.875-3.333 3.333h16.666c0-1.458-1.25-2.5-3.333-3.333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <input
+              id="location"
+              type="text"
+              [(ngModel)]="userData.location"
+              name="location"
+              placeholder="Cidade, Estado"
+            />
+          </div>
+        </div>
+ 
+        <div class="field-group">
+          <label for="number">Telefone</label>
+          <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 20 20" fill="none">
+              <path d="M3.333 3.333h4.167l1.25 3.75-2.083 1.25a9.167 9.167 0 004.167 4.167l1.25-2.083 3.75 1.25v4.166a1.667 1.667 0 01-1.667 1.667A14.167 14.167 0 011.667 5a1.667 1.667 0 011.666-1.667z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <input
+              id="number"
+              type="tel"
+              [(ngModel)]="userData.number"
+              name="number"
+              placeholder="(11) 99999-0000"
+            />
+          </div>
+        </div>
+ 
+        <div class="field-group span-full">
+          <label for="password">Senha</label>
+          <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 20 20" fill="none">
+              <rect x="3.333" y="9.167" width="13.334" height="9.166" rx="1.667" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M6.667 9.167V6.667a3.333 3.333 0 016.666 0v2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <input
+              id="password"
+              type="password"
+              [(ngModel)]="userData.password"
+              name="password"
+              placeholder="Mínimo 8 caracteres"
+              required
+            />
+          </div>
+        </div>
+ 
+      </div>
+ 
+      <button type="submit" class="btn-primary">
+        <span>Criar Conta</span>
+        <svg viewBox="0 0 20 20" fill="none">
+          <path d="M10 3.333v13.334M3.333 10h13.334" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </form>
+ 
+    <p class="auth-footer">
+      Já tem conta?
+      <a routerLink="/login">Fazer login</a>
+    </p>
+  </div>
+</div>

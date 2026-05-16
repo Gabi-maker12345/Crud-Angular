@@ -1,0 +1,196 @@
+<div class="admin-shell">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-mark"></span>
+      <span class="brand-name">Gestão</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a class="nav-item active" routerLink="/perfil">
+        <svg viewBox="0 0 20 20" fill="none">
+          <circle cx="10" cy="6.667" r="3.333" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M3.333 17.5c0-3.682 2.985-6.667 6.667-6.667s6.667 2.985 6.667 6.667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        Meu Perfil
+      </a>
+    </nav>
+
+    <button class="sidebar-logout" (click)="logout()">
+      <svg viewBox="0 0 20 20" fill="none">
+        <path d="M7.5 17.5H4.167A1.667 1.667 0 012.5 15.833V4.167A1.667 1.667 0 014.167 2.5H7.5M13.333 14.167L17.5 10l-4.167-4.167M17.5 10H7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Sair
+    </button>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+    <div class="profile-wrapper" *ngIf="user">
+
+      <!-- Hero -->
+      <div class="profile-hero">
+        <div class="hero-bg"></div>
+        <div class="hero-body">
+          <div class="avatar-ring">
+            <div class="avatar-letter">{{ user.name?.charAt(0)?.toUpperCase() }}</div>
+          </div>
+          <div class="hero-info">
+            <p class="hero-eyebrow">Conta pessoal</p>
+            <h1 class="hero-name">{{ user.name }}</h1>
+            <p class="hero-email">{{ user.email }}</p>
+          </div>
+          <button class="btn-edit-hero" (click)="openEdit()">
+            <svg viewBox="0 0 20 20" fill="none">
+              <path d="M14.167 2.5a2.357 2.357 0 013.333 3.333L6.25 17.083 2.5 17.5l.417-3.75L14.167 2.5z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Editar perfil
+          </button>
+        </div>
+      </div>
+
+      <!-- Cards -->
+      <div class="info-grid">
+
+        <div class="info-card">
+          <p class="info-label">Nome</p>
+          <p class="info-value">{{ user.name }}</p>
+        </div>
+
+        <div class="info-card">
+          <p class="info-label">E-mail</p>
+          <p class="info-value">{{ user.email }}</p>
+        </div>
+
+        <div class="info-card">
+          <p class="info-label">Localização</p>
+          <p class="info-value">{{ user.location || '—' }}</p>
+        </div>
+
+        <div class="info-card">
+          <p class="info-label">Telefone</p>
+          <p class="info-value">{{ user.number || '—' }}</p>
+        </div>
+
+        <div class="info-card span-full">
+          <p class="info-label">Perfil de acesso</p>
+          <span class="badge" [class.badge-admin]="user.is_admin" [class.badge-user]="!user.is_admin">
+            {{ user.is_admin ? 'Administrador' : 'Usuário comum' }}
+          </span>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="loading-state" *ngIf="!user">
+      <div class="spinner"></div>
+      <p>Carregando perfil…</p>
+    </div>
+  </main>
+
+  <!-- Seção de Disciplinas no Perfil -->
+<div class="info-card span-full disciplines-card">
+  <div class="disc-header">
+    <p class="info-label">Minhas disciplinas</p>
+    <button class="btn-edit-hero small" (click)="openDiscModal()">
+      <svg viewBox="0 0 20 20" fill="none">
+        <path d="M10 3.333v13.334M3.333 10h13.334" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      Adicionar
+    </button>
+  </div>
+
+  <div class="my-disc-list" *ngIf="myDisciplinas.length > 0">
+    <span class="disc-tag" *ngFor="let d of myDisciplinas">{{ d.nome }}</span>
+  </div>
+  <p class="empty-disc-text" *ngIf="myDisciplinas.length === 0">
+    Você ainda não está inscrito em nenhuma disciplina.
+  </p>
+</div>
+
+<!-- Modal de disciplinas do usuário -->
+<div class="modal-overlay" *ngIf="showDiscModal" (click)="closeDiscModal()">
+  <div class="modal-card" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <div>
+        <p class="modal-eyebrow">Inscrição</p>
+        <h2 class="modal-title">Disciplinas</h2>
+      </div>
+      <button class="modal-close" (click)="closeDiscModal()">
+        <svg viewBox="0 0 20 20" fill="none">
+          <path d="M15 5L5 15M5 5l10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <p class="assoc-hint">Ative as disciplinas em que deseja se inscrever.</p>
+      <div class="assoc-list">
+        <div class="assoc-item" *ngFor="let d of allDisciplinas">
+          <span class="assoc-name">{{ d.nome }}</span>
+          <button
+            class="toggle"
+            [class.active]="isMyDisc(d.id)"
+            [class.loading]="isToggling(d.id)"
+            (click)="toggleDisc(d.id)"
+            type="button"
+          >
+            <span class="toggle-thumb"></span>
+          </button>
+        </div>
+        <div class="empty-disc" *ngIf="allDisciplinas.length === 0">
+          <p>Nenhuma disciplina disponível.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-primary" (click)="closeDiscModal()">Concluído</button>
+    </div>
+  </div>
+</div>
+
+  <!-- Modal de Edição -->
+  <div class="modal-overlay" *ngIf="showEdit" (click)="closeEdit()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+        <div>
+          <p class="modal-eyebrow">Editar</p>
+          <h2 class="modal-title">Seus dados</h2>
+        </div>
+        <button class="modal-close" (click)="closeEdit()">
+          <svg viewBox="0 0 20 20" fill="none">
+            <path d="M15 5L5 15M5 5l10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="field-group">
+          <label>Nome</label>
+          <input type="text" [(ngModel)]="editForm.name" placeholder="Seu nome" />
+        </div>
+        <div class="field-group">
+          <label>Localização</label>
+          <input type="text" [(ngModel)]="editForm.location" placeholder="Cidade, Estado" />
+        </div>
+        <div class="field-group">
+          <label>Telefone</label>
+          <input type="tel" [(ngModel)]="editForm.number" placeholder="(11) 99999-0000" />
+        </div>
+        <div class="field-group">
+          <label>Nova senha <span class="label-hint">(deixe vazio para manter)</span></label>
+          <input type="password" [(ngModel)]="editForm.password" placeholder="••••••••" />
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-ghost" (click)="closeEdit()">Cancelar</button>
+        <button class="btn-primary" (click)="saveEdit()">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+</div>
